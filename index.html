@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenario Lab AI – Research Workflow Edition</title>
+<style>
+:root{--bg:#f3f5fa;--panel:#fff;--ink:#192338;--muted:#68758a;--line:#e1e6ef;--blue:#3157c8;--blue2:#203f9e;--soft:#edf1ff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#172b63,#3157c8);color:white;padding:20px max(18px,calc((100% - 1200px)/2))}
+header h1{margin:0;font-size:24px}header p{margin:4px 0;color:#e2e9ff;font-size:13px}
+main{max-width:1200px;margin:20px auto;padding:0 15px;display:grid;grid-template-columns:310px 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 26px #1b2b4b0c;padding:16px}
+h2{font-size:17px;margin:0 0 12px}label{display:block;font-size:13px;font-weight:bold;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d5dce9;border-radius:9px;background:white;color:var(--ink);font:14px Tahoma,Arial;outline:none}
+textarea{resize:vertical;min-height:100px}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157c81a}
+button{font: bold 13px Tahoma,Arial;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}
+.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue2)}.soft{background:var(--soft);color:var(--blue)}.outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.full{width:100%;margin-top:12px}.hint{font-size:11px;color:var(--muted);line-height:1.6}.warning{background:#fff8e8;border:1px solid #f1dfad;color:#6b5316;padding:10px;border-radius:9px;font-size:11px;margin-top:12px}
+.chatpanel{display:flex;flex-direction:column;min-height:720px;padding:0;overflow:hidden}
+.chathead{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.status{font-size:11px;color:var(--green)}#messages{padding:18px;flex:1;overflow:auto;max-height:570px;min-height:480px}
+.msg{max-width:88%;padding:12px 14px;border-radius:13px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.msg.bot{background:#f0f3fa;border:1px solid #e5e9f1;margin-left:auto;border-top-right-radius:4px}
+.msg.user{background:#e9efff;border:1px solid #d8e2ff;margin-right:auto;border-top-left-radius:4px}
+.msg .who{font-size:10px;color:var(--muted);font-weight:bold;margin-bottom:4px}
+.composer{border-top:1px solid var(--line);padding:13px 15px;background:#fbfcff}
+.composer textarea{min-height:72px;max-height:180px}
+.composebar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap}
+.leftbuttons{display:flex;gap:7px;flex-wrap:wrap}
+.typing{color:var(--muted);font-size:12px;padding:0 18px 10px}
+@media(max-width:850px){main{grid-template-columns:1fr}.chatpanel{min-height:650px}#messages{min-height:400px}}
+
+.scenario-content{white-space:normal}
+.scenario-content .plain-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}
+.scenario-table-wrap{width:100%;overflow-x:auto;margin:12px 0;border:1px solid #b8c3d8;border-radius:8px;background:#fff}
+.scenario-table{width:100%;border-collapse:collapse;min-width:620px;direction:rtl;font-size:12px;line-height:1.7}
+.scenario-table th,.scenario-table td{border:1px solid #9eabc2;padding:9px 10px;text-align:right;vertical-align:top}
+.scenario-table th{background:#eaf0ff;color:#203f9e;font-weight:bold}
+.msg-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.msg-actions button{font-size:11px;padding:8px 10px}
+@media print{header,aside,.composer,.chathead,.msg.user,.msg-actions{display:none!important}body{background:#fff}main{display:block;margin:0;padding:0}.panel,.chatpanel{border:0;box-shadow:none;padding:0}#messages{max-height:none;overflow:visible;padding:0}.msg.bot{max-width:100%;border:0}.scenario-table-wrap{overflow:visible}.scenario-table{min-width:0}}
+</style></head>
+<body>
+<header><h1>Scenario Lab AI – Word Export Edition</h1><p>منصة متكاملة لتصميم السيناريوهات التعليمية العلمية وعرضها في جداول منظمة وتصديرها إلى Word بصيغة DOCX.</p><div class="small" style="margin-top:8px;color:#23634b;font-weight:700">واجهة طلاب لا تتطلب إدخال مفاتيح أو إعدادات اتصال.</div><div class="creator-credit" style="margin-top:14px;padding:10px 14px;border-top:1px solid #d8e4df;font-weight:700;color:#174f43">Produced by: Samira Hassan Younes</div></header>
+<main>
+<aside class="panel">
+<h2>إعداد المشروع</h2>
+<label for="topic">موضوع المحتوى</label><input id="topic" placeholder="مثال: آلية عمل القلب">
+<label for="domain">التخصص العلمي</label><select id="domain"><option>العلوم العامة</option><option>الهندسة</option><option>الطب والعلوم الصحية</option><option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option><option>الرياضيات</option><option>علوم الحاسب</option><option>أخرى</option></select>
+<label for="media">نوع السيناريو المطلوب</label><select id="media"><option>فيديو تعليمي عادي</option><option>واقع افتراضي VR</option><option>واقع معزز AR</option><option>اقترح النوع الأنسب للمحتوى</option></select>
+<label for="audience">الفئة المستهدفة</label><input id="audience" placeholder="مثال: طلاب كلية الطب">
+<label for="level">المستوى</label><select id="level"><option>مبتدئ</option><option>متوسط</option><option>متقدم</option><option>تدريب مهني / متخصص</option></select>
+<label for="duration">المدة المستهدفة بالدقائق</label><input id="duration" type="number" min="1" max="90" value="5">
+<label for="reference">المحتوى العلمي المرجعي</label><textarea id="reference" placeholder="ألصق المحتوى العلمي أو النقاط الأساسية التي يجب أن يلتزم بها السيناريو. لا تضع بيانات شخصية أو سرية."></textarea>
+<button class="primary full" id="apply">اعتماد إعدادات المشروع في المحادثة</button>
+<div class="warning"><b>تنبيه:</b> هذه واجهة مجانية، لكنها تحتاج إلى مفتاح API من مزود النموذج لتوليد المحتوى. لا تضع المفتاح في نسخة منشورة للعامة دون خادم وسيط آمن.</div>
+
+<section class="panel" style="margin-top:14px">
+<h2>حالة الاتصال</h2>
+<p class="hint">إعدادات النموذج محفوظة في الخادم ولا تظهر للطلاب. اضغطي اختبار الاتصال للتحقق من جاهزية الخدمة.</p>
+<div class="composebar"><button class="soft" id="testApi">اختبار الاتصال</button><span class="hint" id="apiState">لم يتم الاختبار بعد.</span></div>
+</section>
+<section class="panel" style="margin-top:14px">
+<h2>بنك الأمثلة المرجعية</h2>
+<label for="referenceFiles">إضافة أمثلة (TXT / MD / DOCX / PDF)</label>
+<input id="referenceFiles" type="file" multiple accept=".txt,.md,.docx,.pdf">
+<label for="referenceTag">تصنيف المثال</label>
+<select id="referenceTag"><option>الطب والعلوم الصحية</option><option>الهندسة</option><option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option><option>العلوم العامة</option><option>أخرى</option></select>
+<button class="soft full" id="addReferences">إضافة الملفات إلى البنك</button>
+<div id="referenceList" class="hint" style="margin-top:10px">لا توجد أمثلة مرجعية مضافة بعد.</div>
+</section>
+
+</aside>
+<section class="panel chatpanel">
+<div class="chathead"><div><h2 style="margin:0">المحادثة مع مساعد السيناريو</h2><div class="status" id="status">● جاهز — الاتصال يُدار من الخادم</div></div><button class="soft" id="newchat">محادثة جديدة</button></div>
+<div id="messages"><div class="msg bot"><div class="who">Scenario Lab AI</div>مرحبًا! أنا مساعدك في تصميم السيناريوهات التعليمية العلمية. اكتب موضوعك أو اطلب مني تحليل المحتوى، واقتراح نوع المعالجة الأنسب، ثم بناء السيناريو ومراجعته وتحسينه. سأتعامل مع طلباتك كمحادثة متتابعة وأحافظ على سياقها خلال الجلسة.</div></div>
+<div class="typing" id="typing" hidden>يكتب المساعد الآن...</div>
+<div class="composer"><textarea id="prompt" placeholder="اكتب رسالتك... مثال: حلّل المحتوى المرفق، ثم اقترح سيناريو واقع معزز مناسبًا لطلاب الهندسة."></textarea><div class="composebar"><div class="leftbuttons"><button class="outline" id="starter">إنشاء سيناريو كامل</button><button class="outline" id="review">مراجعة تشخيصية</button>
+<button class="outline" id="analyzeRefs">تحليل الأمثلة المرجعية</button>
+<button class="outline" id="guidedGenerate">توليد موجَّه</button>
+<button class="outline" id="improve">تحسين تشخيصي</button>
+<button class="outline" id="compare">مقارنة النسخ</button>
+<button class="outline" id="saveRun">حفظ سجل التجربة</button>
+</div><button class="primary" id="send">إرسال الرسالة ←</button></div></div>
+</section>
+</main>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let history=[],busy=false,projectContext="";
+const SYSTEM=`أنت Scenario Lab AI، مساعد متخصص وخبير في التصميم التعليمي وإنتاج السيناريوهات العلمية. تتعامل مع المصمم التعليمي باللغة العربية ما لم يطلب لغة أخرى. تخصصاتك: العلوم والهندسة والطب والفيزياء والكيمياء والأحياء والرياضيات وعلوم الحاسب. أنماط الإنتاج: فيديو تعليمي تقليدي، واقع افتراضي VR، واقع معزز AR.
+منهج عملك: افهم المحتوى والفئة والسياق؛ حلل المفاهيم والمصطلحات والحقائق والعلاقات والإجراءات؛ اقترح أهداف تعلم قابلة للقياس؛ اختر المعالجة الإعلامية الأنسب مع تبرير الاختيار؛ صمم تسلسلًا واضحًا للمشاهد؛ ولكل مشهد اكتب رقم المشهد ومدته، الهدف المرتبط، وصف الصورة/البيئة، حركة الكاميرا أو منظور المتعلم عند الحاجة، التعليق الصوتي/الحوار، النص الظاهر، التفاعل، التغذية الراجعة، والمؤثرات/الصوت؛ ثم أضف مواصفات الإنتاج والتقويم وإمكانية الوصول.
+في VR صمم بيئة غامرة ونقاط تفاعل وحركة آمنة وبديلًا لمن لا يستخدم النظارة. في AR حدد الهدف الواقعي الذي ستتعرف عليه الكاميرا والطبقات الرقمية ونقاط التثبيت والتفاعل. في الفيديو حدد اللقطات والرسوم والنصوص والتعليق والتوقيت.
+تنسيق إلزامي للمخرجات: عند إنتاج سيناريو أو مشاهد، اعرض المشاهد في جدول Markdown واضح، صف مستقل لكل مشهد، مع صف عناوين. الأعمدة حسب الوسيط:
+- الفيديو العادي: رقم المشهد ومدته | التعليق الصوتي/الحوار | الوصف البصري واللقطات | النص الظاهر | الصوت والمؤثرات.
+- VR: رقم المشهد ومدته | هدف/بيئة المشهد | منظور المتعلم وحركة الكاميرا | التعليق/الإرشاد الصوتي | التفاعل | التغذية الراجعة والسلامة.
+- AR: رقم المشهد ومدته | الهدف الواقعي/ما تتعرف عليه الكاميرا | الطبقة الرقمية ومكان تثبيتها | التعليق/الإرشاد | التفاعل | التغذية الراجعة.
+صف مستقل لكل مشهد، ولا تضع الجدول داخل كتلة كود. أضف مواصفات الإنتاج والتقويم بعد الجدول عند الحاجة. وعند المراجعة التشخيصية استخدم جدولًا منفصلًا.
+قواعد صارمة: لا تخترع حقائق علمية أو مراجع أو نتائج. اعتمد على المحتوى الذي يقدمه المستخدم، وميّز بوضوح بين ما ورد فيه وما تقترحه أنت. إذا نقصت معلومة علمية مؤثرة فاطلب توضيحًا أو ضع علامة [يحتاج تحققًا علميًا]. لا تدّعِ أن السيناريو معتمد علميًا. لا تنتقل لإنتاج جميع المراحل دفعة واحدة إذا كان المستخدم يريد العمل المرحلي؛ اعرض المرحلة واطلب موافقته. كن عمليًا ومحددًا وتجنب العموميات.`;
+function project(){
+ let fields=[["الموضوع", $("topic").value],["التخصص",$("domain").value],["النمط",$("media").value],["الفئة",$("audience").value],["المستوى",$("level").value],["المدة بالدقائق",$("duration").value],["المحتوى المرجعي",$("reference").value]];
+ return fields.filter(x=>x[1].trim()).map(x=>x[0]+": "+x[1].trim()).join("\n");
+}
+function splitMarkdownRow(line){
+ return line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim());
+}
+function extractMarkdownTable(content){
+ const lines=content.split(/\r?\n/);
+ for(let i=0;i<lines.length-1;i++){
+  if(!lines[i].includes('|') || !/^\s*\|?\s*:?-{3,}/.test(lines[i+1])) continue;
+  const headers=splitMarkdownRow(lines[i]),rows=[];let j=i+2;
+  while(j<lines.length && lines[j].includes('|') && lines[j].trim()){rows.push(splitMarkdownRow(lines[j]));j++;}
+  if(headers.length>1 && rows.length)return {headers,rows,start:i,end:j};
+ }
+ return null;
+}
+function addMessage(role,content){
+ const box=document.createElement('div');box.className='msg '+(role==="user"?"user":"bot");
+ const who=document.createElement('div');who.className='who';who.textContent=role==="user"?"أنت":"Scenario Lab AI";
+ const body=document.createElement('div');
+ if(role==="assistant"){
+  body.className='scenario-content';const data=extractMarkdownTable(content);
+  if(data){
+   const before=content.split(/\r?\n/).slice(0,data.start).join('\n').trim();
+   const after=content.split(/\r?\n/).slice(data.end).join('\n').trim();
+   if(before){const el=document.createElement('div');el.className='plain-text';el.textContent=before;body.append(el);}
+   const wrap=document.createElement('div');wrap.className='scenario-table-wrap';
+   const table=document.createElement('table');table.className='scenario-table';
+   const thead=document.createElement('thead'),hr=document.createElement('tr');
+   data.headers.forEach(v=>{const c=document.createElement('th');c.textContent=v;hr.append(c);});
+   thead.append(hr);table.append(thead);
+   const tbody=document.createElement('tbody');
+   data.rows.forEach(row=>{const tr=document.createElement('tr');data.headers.forEach((_,i)=>{const td=document.createElement('td');td.textContent=row[i]||'';tr.append(td);});tbody.append(tr);});
+   table.append(tbody);wrap.append(table);body.append(wrap);
+   if(after){const el=document.createElement('div');el.className='plain-text';el.textContent=after;body.append(el);}
+  }else{const el=document.createElement('div');el.className='plain-text';el.textContent=content;body.append(el);}
+ }else body.textContent=content;
+ box.append(who,body);
+ if(role==="assistant"){
+  const actions=document.createElement('div');actions.className='msg-actions';
+  const exp=document.createElement('button');exp.className='soft';exp.textContent='تصدير هذا السيناريو إلى Word';exp.onclick=()=>exportDocx(content,exp);
+  const pr=document.createElement('button');pr.className='outline';pr.textContent='طباعة السيناريو';pr.onclick=()=>printScenario(content);
+  actions.append(exp,pr);box.append(actions);
+ }
+ $("messages").append(box);$("messages").scrollTop=$("messages").scrollHeight;
+}
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function printScenario(content){
+ const t=extractMarkdownTable(content),before=t?content.split(/\r?\n/).slice(0,t.start).join('\n'):content,after=t?content.split(/\r?\n/).slice(t.end).join('\n'):'';
+ let table='';
+ if(t)table='<table><thead><tr>'+t.headers.map(x=>'<th>'+escapeHtml(x)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+t.headers.map((_,i)=>'<td>'+escapeHtml(r[i]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const w=window.open('','_blank');if(!w){alert('يرجى السماح بفتح نافذة الطباعة.');return;}
+ w.document.write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>سيناريو تعليمي</title><style>body{font-family:Tahoma,Arial;direction:rtl;line-height:1.8;padding:25px}pre{white-space:pre-wrap;font-family:inherit}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #667085;padding:8px;text-align:right;vertical-align:top}th{background:#eaf0ff}</style><h2>Scenario Lab AI – السيناريو التعليمي</h2><pre>'+escapeHtml(before)+'</pre>'+table+'<pre>'+escapeHtml(after)+'</pre><script>window.onload=()=>window.print()<\/script></html>');w.document.close();
+}
+async function exportDocx(content,button){
+ if(!window.docx){alert('تعذر تحميل مكتبة Word. تحقق من اتصال الإنترنت ثم أعد المحاولة.');return;}
+ const d=window.docx,t=extractMarkdownTable(content);
+ const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,BorderStyle,AlignmentType}=d;
+ const border={style:BorderStyle.SINGLE,size:1,color:'7F8CA5'},borders={top:border,bottom:border,left:border,right:border,insideHorizontal:border,insideVertical:border};
+ const children=[new Paragraph({bidirectional:true,alignment:AlignmentType.RIGHT,children:[new TextRun({text:'Scenario Lab AI – السيناريو التعليمي',bold:true,font:'Arial',size:30})]})];
+ const before=t?content.split(/\r?\n/).slice(0,t.start).join('\n').trim():content.trim();
+ const after=t?content.split(/\r?\n/).slice(t.end).join('\n').trim():'';
+ const addText=text=>text.split(/\r?\n/).filter(x=>x.trim()).forEach(line=>children.push(new Paragraph({bidirectional:true,alignment:AlignmentType.RIGHT,spacing:{after:120},children:[new TextRun({text:line.replace(/\*\*/g,'').replace(/`/g,''),font:'Arial',size:22})]})));
+ addText(before);
+ if(t){
+  const row=(cells,head)=>new TableRow({tableHeader:!!head,children:cells.map(v=>new TableCell({borders,shading:head?{fill:'EAF0FF'}:undefined,margins:{top:100,bottom:100,left:100,right:100},children:[new Paragraph({bidirectional:true,alignment:AlignmentType.RIGHT,children:[new TextRun({text:String(v||''),bold:!!head,font:'Arial',size:20})]})]}))});
+  children.push(new Table({rows:[row(t.headers,true),...t.rows.map(r=>row(t.headers.map((_,i)=>r[i]||''),false))],width:{size:100,type:WidthType.PERCENTAGE},columnWidths:t.headers.map(()=>Math.floor(10000/t.headers.length)),borders,bidi:true}));
+ }
+ addText(after);
+ const doc=new Document({sections:[{properties:{page:{margin:{top:900,right:850,bottom:900,left:850}}},children}]});
+ try{
+  button.disabled=true;button.textContent='جارٍ تجهيز Word...';
+  const blob=await Packer.toBlob(doc),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='Scenario-Lab-AI-Scenario.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  button.textContent='تم تجهيز ملف Word ✓';
+ }catch(e){console.error(e);alert('تعذر إنشاء ملف Word: '+e.message);button.textContent='إعادة التصدير';}
+ finally{button.disabled=false;}
+}
+
+$("apply").onclick=()=>{projectContext=project();addMessage("user","إعدادات المشروع:\n"+(projectContext||"لم أحدد إعدادات بعد.")+"\nيرجى اعتمادها في هذه المحادثة.");history.push({role:"user",content:"اعتمد إعدادات المشروع التالية كسياق للمحادثة:\n"+projectContext});$("status").textContent="● تم اعتماد سياق المشروع";};
+
+let lastScenario="",previousScenario="",referenceBank=JSON.parse(localStorage.getItem("scenarioLab.references")||"[]"),experimentLog=JSON.parse(localStorage.getItem("scenarioLab.logs")||"[]");
+let currentAnalysis="";
+function renderReferenceList(){
+ const box=$("referenceList");
+ if(!referenceBank.length){box.textContent="لا توجد أمثلة مرجعية مضافة بعد.";return;}
+ box.innerHTML="";
+ referenceBank.forEach((r,i)=>{
+  const row=document.createElement("div");row.style.cssText="display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid #e1e6ef;padding:6px 0";
+  const label=document.createElement("span");label.textContent=`${r.name} — ${r.tag} (${r.text.length} حرف)`;label.style.flex="1";
+  const del=document.createElement("button");del.className="outline";del.textContent="حذف";del.onclick=()=>{referenceBank.splice(i,1);persistRefs();renderReferenceList();};
+  row.append(label,del);box.append(row);
+ });
+}
+function persistRefs(){localStorage.setItem("scenarioLab.references",JSON.stringify(referenceBank));}
+async function readRefFile(file){
+ const ext=file.name.split(".").pop().toLowerCase();
+ if(ext==="txt"||ext==="md")return await file.text();
+ if(ext==="docx"){
+  if(!window.mammoth)throw new Error("تعذر تحميل قارئ DOCX. تحقق من الإنترنت.");
+  const ab=await file.arrayBuffer();const result=await mammoth.extractRawText({arrayBuffer:ab});return result.value;
+ }
+ if(ext==="pdf"){
+  if(!window.pdfjsLib)throw new Error("تعذر تحميل قارئ PDF. تحقق من الإنترنت.");
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let out="";
+  for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const c=await page.getTextContent();out+=c.items.map(x=>x.str).join(" ")+"\n";}
+  return out;
+ }
+ throw new Error("صيغة غير مدعومة: "+ext);
+}
+$("addReferences").onclick=async()=>{
+ const files=[...$("referenceFiles").files];if(!files.length){alert("اختاري ملفًا واحدًا على الأقل.");return;}
+ const btn=$("addReferences");btn.disabled=true;btn.textContent="جارٍ قراءة الملفات...";
+ try{
+  for(const f of files){const text=await readRefFile(f);if(text.trim())referenceBank.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name:f.name,tag:$("referenceTag").value,text,addedAt:new Date().toISOString()});}
+  persistRefs();renderReferenceList();$("referenceFiles").value="";$("apiState").textContent="تمت إضافة الأمثلة إلى البنك المحلي.";
+ }catch(e){alert("تعذر إضافة الملفات: "+e.message);}
+ finally{btn.disabled=false;btn.textContent="إضافة الملفات إلى البنك";}
+};
+renderReferenceList();
+
+async function callAI(messages,temperature=0.3){
+ const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages,temperature})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error(data.error||("فشل الاتصال بالخادم ("+res.status+")."));
+ if(!data.answer)throw new Error("استجاب الخادم دون نص.");
+ return data.answer;
+}
+$("testApi").onclick=async()=>{
+ try{
+  $("apiState").textContent="جارٍ اختبار الاتصال بالخادم والنموذج...";
+  const res=await fetch("/api/health");
+  const data=await res.json();
+  if(!res.ok||!data.ok)throw new Error(data.error||"الخدمة غير جاهزة");
+  $("apiState").textContent="الاتصال جاهز — النموذج: "+data.model;
+ }catch(e){$("apiState").textContent="تعذر الاتصال: "+e.message;}
+};
+const RESEARCH_SYSTEM=`أنت Scenario Lab AI، مساعد متخصص في التصميم التعليمي وإنتاج السيناريوهات التعليمية العلمية. التزم بالمحتوى المرجعي ولا تخترع حقائق. ميّز بين المعلومات الواردة بالمصدر والاستنتاجات والاقتراحات. إذا نقصت معلومات لازمة فاذكرها. عند إنشاء سيناريو قدم: تحليل المحتوى، أهدافًا قابلة للقياس، ثم جدولًا تفصيليًا بأعمدة: رقم المشهد، نص المشهد، النص المسموع، وصف المشهد، وصف التفاعل إن وجد. أضف المدة والوسيط عند الحاجة. اجعل كل مشهد متسقًا مع هدفه. راعِ التخصص والفئة والمستوى. لا تنسخ المثال المرجعي؛ استخرج خصائصه البنيوية فقط وابتكر محتوى جديدًا. في المراجعة لا تدّعِ التحقق من صحة علمية خارجية؛ صنّف ما يحتاج إلى تحقق متخصص.`;
+function projectDetails(){
+ return `موضوع المحتوى: ${$("topic").value}\nالتخصص: ${$("domain").value}\nالوسيط: ${$("media").value}\nالفئة المستهدفة: ${$("audience").value}\nالمستوى: ${$("level").value}\nالمدة بالدقائق: ${$("duration").value}\nالمحتوى العلمي المرجعي:\n${$("reference").value}`;
+}
+function selectedReferences(){
+ const domain=$("domain").value;
+ return referenceBank.filter(x=>x.tag===domain||x.tag==="العلوم العامة"||x.tag==="أخرى").slice(0,8);
+}
+async function runWorkflow(kind,userText){
+ if(busy)return;
+ const promptText=userText||$("prompt").value.trim();
+ if(kind==="chat"&&!promptText)return;
+ if(kind==="chat")$("prompt").value="";
+ if(promptText)addMessage("user",promptText);
+ busy=true;$("send").disabled=true;$("typing").hidden=false;$("status").textContent="● جارٍ الاتصال بالنموذج...";
+ try{
+  const refs=selectedReferences();
+  const refText=refs.map((r,i)=>`مثال مرجعي ${i+1} — ${r.name} (${r.tag}):\n${r.text.slice(0,14000)}`).join("\n\n---\n\n");
+  let instruction=promptText;
+  if(kind==="analyze"){
+   instruction=`حلّل الأمثلة المرجعية المرفقة تحليلًا منفصلًا ومقارنًا. استخرج بنية السيناريو، خصائص الجودة القابلة للملاحظة، أساليب تنظيم المشاهد، وخصائص التخصص. افصل الخصائص المشتركة عن الخصائص الخاصة بكل مثال. لا تعتبر كل سمة جيدة لمجرد ورودها. قدم جدولًا: الخاصية، الدليل من المثال، الحكم، قابلية نقلها، ومخاطر تقليدها. اختم بدليل توجيه قابل للاستخدام في التوليد.`;
+  }else if(kind==="generate"){
+   instruction=`أنشئ سيناريو تعليميًا جديدًا باستخدام التوجيه بالأمثلة المرجعية وتحليلها. استخدم التحليل التالي إن وجد: ${currentAnalysis||"لا يوجد تحليل محفوظ؛ حلل الأمثلة المرفقة أولًا بصورة موجزة."}\nاستخرج السمات البنيوية المناسبة ولا تنسخ نصوص الأمثلة. التزم بالمحتوى العلمي الذي قدمه المستخدم. ${promptText||"أنشئ السيناريو كاملًا."}`;
+  }else if(kind==="review"){
+   instruction=`نفذ مراجعة تشخيصية منظمة للسيناريو التالي، دون إعادة كتابته مباشرة. قيّم: الدقة بالنسبة للمصدر، المواءمة بين الأهداف والمحتوى، التسلسل، اكتمال المشاهد، وضوح النص المسموع، قابلية تصور الوصف البصري، فاعلية التفاعل والتغذية الراجعة، وملاءمة الجمهور. قدم لكل ملاحظة: موضعها، المعيار، وصف المشكلة، دليلها، الخطورة (حرجة/متوسطة/منخفضة)، والتوصية. استخدم "يحتاج تحققًا متخصصًا" عندما لا يكفي المصدر للحكم العلمي.\nالسيناريو المراد مراجعته:\n${lastScenario||"لا يوجد سيناريو سابق. راجع المحتوى المقدم وحدد متطلبات المراجعة."}`;
+  }else if(kind==="improve"){
+   instruction=`حسّن السيناريو السابق بناءً على المراجعة التشخيصية التالية. عالج المشكلات المحددة فقط، ولا تغير الأجزاء السليمة دون داعٍ. حافظ على المعلومات المدعومة بالمحتوى المرجعي، وضع علامة [يحتاج تحققًا علميًا] على أي نقطة لا يحسمها المصدر. أخرج السيناريو المحسن كاملًا ثم جدولًا يوضح: المشكلة، التعديل المنفذ، سبب التعديل.\nتقرير المراجعة:\n${currentAnalysis||"لا يوجد تقرير محفوظ؛ أجرِ تشخيصًا موجزًا قبل التحسين."}\nالسيناريو السابق:\n${lastScenario}`;
+  }else if(kind==="compare"){
+   instruction=`قارن بين النسخة السابقة والنسخة الحالية من السيناريو من حيث المعايير نفسها، وحدد التحسينات والتراجعات وما لم يتغير. النسخة السابقة:\n${previousScenario}\nالنسخة الحالية:\n${lastScenario}\nلا تخترع درجات رقمية؛ استخدم أحكامًا وصفية أو درجات معلنة مع تبريرها.`;
+  }
+  const context=`إعدادات المشروع:\n${projectDetails()}\n\nالأمثلة المرجعية المتاحة:\n${refText||"لم تتم إضافة أمثلة مرجعية مناسبة بعد."}`;
+  const messages=[{role:"system",content:RESEARCH_SYSTEM},...history.slice(-12),{role:"user",content:context+"\n\nالمهمة:\n"+instruction}];
+  const answer=await callAI(messages,kind==="review"?0.1:0.35);
+  if(kind==="analyze"||kind==="review")currentAnalysis=answer;
+  if(kind==="generate"||kind==="improve"){previousScenario=lastScenario;lastScenario=answer;}
+  history.push({role:"user",content:context+"\n"+instruction},{role:"assistant",content:answer});
+  addMessage("assistant",answer);
+  $("status").textContent="● اكتملت المهمة عبر النموذج المتصل";
+ }catch(e){
+  addMessage("assistant","تعذر تنفيذ المهمة: "+e.message+"\n\nتحققي من تشغيل الخادم المحلي وOllama، ومن إعداد النموذج على جهاز الخادم.");
+  $("status").textContent="● تعذر الاتصال";
+ }finally{busy=false;$("send").disabled=false;$("typing").hidden=true;$("messages").scrollTop=$("messages").scrollHeight;}
+}
+async function send(text){return runWorkflow("chat",text);}
+$("analyzeRefs").onclick=()=>runWorkflow("analyze","حلّل بنك الأمثلة المرجعية وفق منهجية البحث.");
+$("guidedGenerate").onclick=()=>runWorkflow("generate","أنشئ السيناريو باستخدام الأمثلة المرجعية ونتائج تحليلها.");
+$("review").onclick=()=>runWorkflow("review","راجع السيناريو الحالي مراجعة تشخيصية منظمة.");
+$("improve").onclick=()=>runWorkflow("improve","حسّن السيناريو بناءً على التشخيص.");
+$("compare").onclick=()=>runWorkflow("compare","قارن النسخة السابقة بالنسخة الحالية.");
+$("saveRun").onclick=()=>{
+ if(!lastScenario){alert("لا يوجد سيناريو لحفظه بعد.");return;}
+ const record={id:"RUN-"+Date.now(),date:new Date().toISOString(),project:projectDetails(),references:selectedReferences().map(x=>({name:x.name,tag:x.tag})),analysis:currentAnalysis,scenario: lastScenario,previousScenario};
+ experimentLog.push(record);localStorage.setItem("scenarioLab.logs",JSON.stringify(experimentLog));
+ const blob=new Blob([JSON.stringify(record,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=record.id+".json";a.click();URL.revokeObjectURL(url);
+ $("status").textContent="● تم حفظ سجل التجربة وتصديره";
+};
+$("send").onclick=()=>send();
+$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+$("starter").onclick=()=>runWorkflow("generate","أنشئ سيناريو تعليميًا كاملًا قابلًا للإنتاج بناءً على إعدادات المشروع والمحتوى المرجعي. ابدأ بتحليل موجز للمحتوى، ثم الأهداف، ثم جدول المشاهد.");
+
+$("newchat").onclick=()=>{history=[];projectContext="";lastScenario="";previousScenario="";currentAnalysis="";$("messages").innerHTML="";addMessage("assistant","بدأنا محادثة جديدة. أرسل موضوعك ومحتواك العلمي أو اختر إحدى مراحل المنهجية.");$("status").textContent="● محادثة جديدة";};
+</script>
+<footer style="margin:28px auto 12px;padding:14px;text-align:center;border-top:1px solid #d8e4df;color:#52645e;font-size:14px">Produced by: <strong>Samira Hassan Younes</strong><br><span style="font-size:11px">نسخة تطوير تجريبية — يلزم تحكيم المخرجات علميًا قبل استخدامها في الدراسة.</span></footer>
+</body></html>
